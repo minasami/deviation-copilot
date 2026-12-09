@@ -64,6 +64,20 @@ lives.
 - Scopes: `read:jira-work`, `write:jira-work`. No external services, no data
   leaves Jira, nothing is stored outside the site.
 
+## Install it from the installation link
+
+The app is shared through a Forge installation link, so a Jira admin can install
+it on any site without the CLI:
+
+https://developer.atlassian.com/console/install/a73a4abd-c67b-4384-a916-d2a9e849fa0b?signature=AYABeMX%2B5ODFdGL3aBVodCi05tUAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBYE2KWv9mr7%2F5fzSGpzKNkwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJKSw1yvH6mBuYjk8AIBEIA7tY7HTOepOa99L6Jbr3NhgQdHEzkjW%2FypMLbK6bmeS7cNnXII9bQ7OpKjG%2FxJM5DZzXycuGpbWISXApcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFbTZAjUS1919VxhB59v1BIAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDts8jsNF2C059QjxAgEQgDsteiQY7OTHG0vOBt8JbSQ%2BBnOvHmYIB7KGh1NcWWtnDbduOX4ycFEk9%2F77ZcvpJkvlEO%2FbH9Q85CWAUAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAX4YPS3idLXXpdHUNxI2khIAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzfwiAFatDM8eAznMkCARCAO%2BkZ53nwvBH4mskvV7Scx8P4tJnuQpwxmmJJjs%2FeDXuv3%2Bw0Ns1QDZODs6sx28y%2BhjVoCHaDbsbnyPCRAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPVHwt2yuJV76O2sWD7gJ67%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJUFSCZkMoW9XbUpUztMWYKCAxzq6d%2FaPiSXCmN9e6TIpOAQW2Dw%2B8ZfWJ5XjLhxi5o9fnei2%2FE0G%2F%2B7Am45ba6Ra4%3D&product=jira
+
+Pick the site, install it on Jira, then open a work item in a project with
+deviations. The panel is hidden by default: open the apps button under the work
+item title, pick Deviation Copilot, then the panel's "..." menu and "Show for
+all work items" to pin it. To try the Rovo agent, open the Ask Rovo panel beside
+the work item, switch the agent to "Deviation Triage", and ask it to score a
+deviation or list the ones that are late.
+
 ## Run it on your own site
 
 ```
