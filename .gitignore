@@ -1,0 +1,8 @@
+node_modules/
+.idea/
+
+/.forge/
+
+# internal working notes, not for the public repo
+PROGRESS.md
+AGENTS.md

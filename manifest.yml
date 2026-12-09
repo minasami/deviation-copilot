@@ -1,0 +1,35 @@
+modules:
+  jira:issuePanel:
+    - key: deviation-copilot-panel
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: Deviation Copilot
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+      viewportSize: medium
+  jira:adminPage:
+    - key: deviation-copilot-settings
+      resource: settings
+      render: native
+      resolver:
+        function: resolver
+      title: Deviation Copilot settings
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: settings
+    path: src/frontend/settings.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/a73a4abd-c67b-4384-a916-d2a9e849fa0b
