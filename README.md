@@ -5,6 +5,8 @@ SOP-driven investigation, and raises the CAPA when one is needed.
 
 Built for Atlassian Codegeist 2026.
 
+![Deviation Copilot panel on a deviation work item](docs/panel.png)
+
 ## The problem
 
 A deviation in a GMP plant (a batch out of specification, an environmental
