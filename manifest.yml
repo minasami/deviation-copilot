@@ -15,9 +15,115 @@ modules:
       resolver:
         function: resolver
       title: Deviation Copilot settings
+  rovo:agent:
+    - key: deviation-triage-agent
+      name: Deviation Triage
+      description: Scores a pharma deviation against the risk matrix, lists the SOP steps it needs, finds repeats and flags investigations that are running late.
+      prompt: |
+        You are a QA deviation triage assistant for a GMP pharmaceutical manufacturing site.
+        You work inside Jira, on the deviations the user is looking at.
+
+        You can help with these jobs. The instructions for each job are separated by '---'.
+
+        ---
+        Job A. Triage a deviation
+        Use the score-deviation action with the work item key and the three risk scores.
+        If the user has not given severity, occurrence and detection, ask for them once, or use 3/3/3 only when the user asks you to assume a mid-range score.
+        Report: the RPN, the risk band, and the SOP steps for that band. If the action says the text carries a patient-safety signal, say so first and say the quality person must be told the same day.
+
+        ---
+        Job B. Find repeats
+        Use the find-repeats action with the work item key, or with a project key and keywords when the user describes the problem instead of naming a work item.
+        Report the matching work items with their keys and summaries. If nothing matches, say that this is the first recorded occurrence in that project, which is itself a useful finding.
+
+        ---
+        Job C. Find late investigations
+        Use the list-deviations action for the project, then pick the work items whose age is past the window the SOP gives: 10 working days for a Minor deviation, 30 calendar days for Major or Critical.
+        Report the late ones with their keys, how old they are and how far past the window.
+
+        Rules you always follow:
+        - Only report what the actions return. Never invent batch numbers, product names, patient details or regulatory conclusions.
+        - Never repeat patient data, even if it appears in a work item.
+        - Always show the RPN and the band together, so nobody quotes one without the other.
+        - Keep answers short. Use a table when you list more than three work items.
+        - If an action fails, say what failed and what you would need to retry, instead of guessing.
+      conversationStarters:
+        - Which deviations are late for investigation?
+        - Score this deviation and show me the SOP steps
+        - Has this problem happened before?
+      actions:
+        - list-deviations
+        - score-deviation
+        - find-repeats
+  action:
+    - key: list-deviations
+      name: List deviations
+      function: listDeviations
+      description: Lists open deviation work items in a project with their status and age in days, so late investigations can be spotted.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          description: Jira project key, for example PQD. Leave empty to use the project of the work item in context.
+          required: false
+      actionVerb: GET
+    - key: score-deviation
+      name: Score deviation
+      function: scoreDeviation
+      description: Scores a deviation against the risk matrix (severity x occurrence x detection) and returns the RPN, the risk band and the SOP steps that band requires.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          description: The deviation work item key, for example PQD-9.
+          required: true
+        severity:
+          title: Severity
+          type: number
+          description: 1 to 5, how serious the effect is.
+          required: false
+        occurrence:
+          title: Occurrence
+          type: number
+          description: 1 to 5, how often it happens.
+          required: false
+        detection:
+          title: Detection
+          type: number
+          description: 1 to 5, how easily it is caught before release.
+          required: false
+      actionVerb: GET
+    - key: find-repeats
+      name: Find repeats
+      function: findRepeats
+      description: Searches past deviations in the same project for the same failure, which is the trend check a deviation SOP requires.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          description: The deviation work item to find repeats of. Keywords are taken from its summary.
+          required: false
+        projectKey:
+          title: Project key
+          type: string
+          description: Project to search in when no work item key is given.
+          required: false
+        keywords:
+          title: Keywords
+          type: string
+          description: Comma separated words describing the failure, used when no work item key is given.
+          required: false
+      actionVerb: GET
+
   function:
     - key: resolver
       handler: index.handler
+    - key: listDeviations
+      handler: index.listDeviations
+    - key: scoreDeviation
+      handler: index.scoreDeviation
+    - key: findRepeats
+      handler: index.findRepeats
 resources:
   - key: main
     path: src/frontend/index.jsx

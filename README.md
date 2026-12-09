@@ -32,6 +32,22 @@ On the deviation work item itself:
 - **Raise the CAPA.** Creates the linked CAPA work item and relates it to the
   deviation in one click.
 
+## Ask it instead of clicking (Rovo agent)
+
+The app also ships a Rovo agent, "Deviation Triage", so the same SOP work is
+reachable from the Ask Rovo panel beside the work item. It has three actions and
+no other powers:
+
+- `list-deviations` - open deviations in the project.
+- `score-deviation` - RPN, risk band and SOP steps for one work item and three scores.
+- `find-repeats` - earlier work items with the same failure.
+
+The agent's instructions are narrow: report only what the actions return, never
+invent batch numbers, product names or regulatory conclusions, and say the
+patient-safety case out loud rather than burying it in a paragraph.
+
+![Deviation Triage Rovo agent scoring a work item](docs/rovo-agent.png)
+
 A settings page in Jira administration explains the scoring and where the app
 lives.
 
@@ -41,6 +57,9 @@ lives.
 - `jira:issuePanel` renders the panel on the work item; `jira:adminPage` renders
   the settings page.
 - One resolver (`src/index.js`) exposes `assess`, `findSimilar` and `createCapa`.
+- `rovo:agent` declares the Deviation Triage agent; three `action` modules call
+  the `listDeviations`, `scoreDeviation` and `findRepeats` functions, which share
+  the panel's scoring code so the agent and the panel cannot drift apart.
 - Jira REST calls go through `@forge/api` with a tagged `route` template.
 - Scopes: `read:jira-work`, `write:jira-work`. No external services, no data
   leaves Jira, nothing is stored outside the site.
